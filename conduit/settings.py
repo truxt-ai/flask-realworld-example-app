@@ -4,6 +4,15 @@ import os
 from datetime import timedelta
 
 
+def _normalize_postgres_url(url):
+    """Use psycopg3 for PostgreSQL URLs that do not name a driver."""
+    if url.startswith('postgres://'):
+        return 'postgresql+psycopg://' + url[len('postgres://'):]
+    if url.startswith('postgresql://'):
+        return 'postgresql+psycopg://' + url[len('postgresql://'):]
+    return url
+
+
 class Config(object):
     """Base configuration."""
 
@@ -34,8 +43,8 @@ class ProdConfig(Config):
 
     ENV = 'prod'
     DEBUG = False
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL',
-                                             'postgresql://localhost/example')
+    SQLALCHEMY_DATABASE_URI = _normalize_postgres_url(
+        os.environ.get('DATABASE_URL', 'postgresql://localhost/example'))
 
 
 class DevConfig(Config):

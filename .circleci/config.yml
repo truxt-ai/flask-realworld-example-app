@@ -1,18 +1,28 @@
-version: 2
+version: 2.1
+
 jobs:
   build:
-    working_directory: /home/mo/circulate
+    working_directory: ~/flask-realworld-example-app
     docker:
-      - image: python:3.6.0
+      - image: cimg/python:3.13
         environment:
           FLASK_APP: autoapp.py
           FLASK_DEBUG: 1
     steps:
       - checkout
       - run:
-          name: install deps
-          command: pip install -r requirements/dev.txt
-
+          name: Install Python 3.13 dependencies
+          command: |
+            python --version
+            python -m pip install --upgrade pip
+            python -m pip install -r requirements/dev.txt
       - run:
-          name: run tests
-          command: flask test
+          name: Verify dependency graph
+          command: python -m pip check
+      - run:
+          name: Verify Flask import and psycopg driver
+          command: |
+            python -c "import psycopg, sqlalchemy; from conduit.app import create_app; from conduit.settings import ProdConfig; from conduit.extensions import db; app = create_app(ProdConfig); ctx = app.app_context(); ctx.push(); print(db.engine.url.drivername); ctx.pop()"
+      - run:
+          name: Run test entrypoint
+          command: FLASK_APP=autoapp.py FLASK_DEBUG=1 python -m flask test
