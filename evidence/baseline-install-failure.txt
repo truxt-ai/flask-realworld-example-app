@@ -1,0 +1,28 @@
+Truxt rehydration baseline receipt
+==================================
+
+Repository: truxt-ai/flask-realworld-example-app
+Commit: 4b95fb2227dfeb5dd1a45d89b2bf48630b93fd28
+Runtime under test: python:3.14-slim
+Command: python -m pip install --disable-pip-version-check -r requirements/prod.txt
+Observed: 2026-08-19 UTC
+Result: failed (exit code 1)
+
+Relevant resolver output:
+
+  Collecting SQLAlchemy==1.1.9
+  Collecting Flask_SQLAlchemy==2.2
+  Collecting psycopg2
+  Getting requirements to build wheel: finished with status 'error'
+
+  Error: pg_config executable not found.
+
+  pg_config is required to build psycopg2 from source. Please add the
+  directory containing pg_config to PATH or install a compatible binary
+  distribution.
+
+  ERROR: Failed to build 'psycopg2' when getting requirements to build wheel
+
+This is the first decisive reason for the rehydration candidate. The complete
+dependency and source compatibility work is reviewed in PR #1; this receipt is
+not a claim that psycopg2 alone was the entire modernization scope.
