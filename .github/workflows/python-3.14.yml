@@ -30,8 +30,8 @@ jobs:
         with:
           scan-args: |-
             --format=json
-            --output=evidence/osv-candidate.json
-            --lockfile=requirements/prod.lock.txt
+            --output-file=evidence/osv-candidate.json
+            --lockfile=Pipfile.lock
       - name: Generate CycloneDX SBOM
         uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0.24.0
         with:
