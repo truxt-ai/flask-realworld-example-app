@@ -1,0 +1,23 @@
+.github/workflows/python-3.14.yml
+  s_40bb2453dfb77a::t_275da540c90cea 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "a53777f1ee2f0515d416febaa1b9472f536fba55",
+  "prompts": {},
+  "sessions": {
+    "s_40bb2453dfb77a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a003bf-a5eb-7df3-9ffb-6ef4dc0d63df",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "raunakTruxt <raunak@truxt.ai>",
+      "total_additions": 24,
+      "total_deletions": 0,
+      "accepted_lines": 0,
+      "overriden_lines": 0
+    }
+  }
+}
