@@ -1,0 +1,6 @@
+.git
+.idea
+.pytest_cache
+*.pyc
+__pycache__/
+dev.db

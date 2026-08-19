@@ -17,7 +17,6 @@ class ArticleSchema(Schema):
     body = fields.Str()
     updatedAt = fields.DateTime(dump_only=True)
     author = fields.Nested(ProfileSchema)
-    article = fields.Nested('self', exclude=('article',), default=True, load_only=True)
     tagList = fields.List(fields.Str())
     favoritesCount = fields.Int(dump_only=True)
     favorited = fields.Bool(dump_only=True)
@@ -30,10 +29,6 @@ class ArticleSchema(Schema):
     def dump_article(self, data, **kwargs):
         data['author'] = data['author']['profile']
         return {'article': data}
-
-    class Meta:
-        strict = True
-
 
 class ArticleSchemas(ArticleSchema):
 
@@ -54,9 +49,6 @@ class CommentSchema(Schema):
     author = fields.Nested(ProfileSchema)
     id = fields.Int()
 
-    # for the envelope
-    comment = fields.Nested('self', exclude=('comment',), default=True, load_only=True)
-
     @pre_load
     def make_comment(self, data, **kwargs):
         return data['comment']
@@ -65,10 +57,6 @@ class CommentSchema(Schema):
     def dump_comment(self, data, **kwargs):
         data['author'] = data['author']['profile']
         return {'comment': data}
-
-    class Meta:
-        strict = True
-
 
 class CommentsSchema(CommentSchema):
 

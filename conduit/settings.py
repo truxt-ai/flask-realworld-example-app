@@ -4,6 +4,14 @@ import os
 from datetime import timedelta
 
 
+def modernize_database_url(url):
+    if url.startswith('postgres://'):
+        return 'postgresql+psycopg://' + url[len('postgres://'):]
+    if url.startswith('postgresql://'):
+        return 'postgresql+psycopg://' + url[len('postgresql://'):]
+    return url
+
+
 class Config(object):
     """Base configuration."""
 
@@ -34,8 +42,9 @@ class ProdConfig(Config):
 
     ENV = 'prod'
     DEBUG = False
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL',
-                                             'postgresql://localhost/example')
+    SQLALCHEMY_DATABASE_URI = modernize_database_url(
+        os.environ.get('DATABASE_URL', 'postgresql://localhost/example')
+    )
 
 
 class DevConfig(Config):
