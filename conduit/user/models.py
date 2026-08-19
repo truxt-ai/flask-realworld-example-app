@@ -11,12 +11,12 @@ class User(SurrogatePK, Model):
     __tablename__ = 'users'
     username = Column(db.String(80), unique=True, nullable=False)
     email = Column(db.String(100), unique=True, nullable=False)
-    password = Column(db.Binary(128), nullable=True)
+    password = Column(db.LargeBinary(128), nullable=True)
     created_at = Column(db.DateTime, nullable=False, default=dt.datetime.utcnow)
     updated_at = Column(db.DateTime, nullable=False, default=dt.datetime.utcnow)
     bio = Column(db.String(300), nullable=True)
     image = Column(db.String(120), nullable=True)
-    token: str = ''
+    token = ''
 
     def __init__(self, username, email, password=None, **kwargs):
         """Create instance."""

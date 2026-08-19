@@ -1,9 +1,15 @@
 # Everything the developer needs in addition to the production requirements
 -r prod.txt
 
-# Testing
-pytest
-WebTest
-factory-boy
-# For python 3
-Faker
+# Fully pinned Python 3.13 test/development dependency set.
+beautifulsoup4==4.15.0
+factory-boy==3.3.3
+Faker==40.36.0
+iniconfig==2.3.0
+pluggy==1.6.0
+Pygments==2.21.0
+pytest==9.1.1
+soupsieve==2.9.2
+waitress==3.0.2
+WebOb==1.8.11
+WebTest==3.0.7

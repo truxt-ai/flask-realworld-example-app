@@ -9,7 +9,7 @@ class ProfileSchema(Schema):
     image = fields.Url()
     following = fields.Boolean()
     # ugly hack.
-    profile = fields.Nested('self', exclude=('profile',), default=True, load_only=True)
+    profile = fields.Nested('self', exclude=('profile',), load_only=True)
 
     @pre_load
     def make_user(self, data, **kwargs):
