@@ -17,6 +17,11 @@ def create_app(config_object=ProdConfig):
     app = Flask(__name__.split('.')[0])
     app.url_map.strict_slashes = False
     app.config.from_object(config_object)
+
+    @app.get('/health')
+    def health():
+        return {'status': 'ok'}
+
     register_extensions(app)
     register_blueprints(app)
     register_errorhandlers(app)
@@ -32,15 +37,11 @@ def register_extensions(app):
     db.init_app(app)
     migrate.init_app(app, db)
     jwt.init_app(app)
+    cors.init_app(app, origins=app.config.get('CORS_ORIGIN_WHITELIST', '*'))
 
 
 def register_blueprints(app):
     """Register Flask blueprints."""
-    origins = app.config.get('CORS_ORIGIN_WHITELIST', '*')
-    cors.init_app(user.views.blueprint, origins=origins)
-    cors.init_app(profile.views.blueprint, origins=origins)
-    cors.init_app(articles.views.blueprint, origins=origins)
-
     app.register_blueprint(user.views.blueprint)
     app.register_blueprint(profile.views.blueprint)
     app.register_blueprint(articles.views.blueprint)

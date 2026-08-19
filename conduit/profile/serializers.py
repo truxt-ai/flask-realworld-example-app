@@ -8,9 +8,6 @@ class ProfileSchema(Schema):
     bio = fields.Str()
     image = fields.Url()
     following = fields.Boolean()
-    # ugly hack.
-    profile = fields.Nested('self', exclude=('profile',), default=True, load_only=True)
-
     @pre_load
     def make_user(self, data, **kwargs):
         return data['profile']
@@ -18,10 +15,6 @@ class ProfileSchema(Schema):
     @post_dump
     def dump_user(self, data, **kwargs):
         return {'profile': data}
-
-    class Meta:
-        strict = True
-
 
 profile_schema = ProfileSchema()
 profile_schemas = ProfileSchema(many=True)

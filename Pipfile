@@ -10,7 +10,7 @@ click = "*"
 marshmallow = "*"
 flask-apispec = "*"
 unicode-slugify = "*"
-"psycopg2" = "*"
+"psycopg" = {extras = ["binary"], version = ">=3.2,<4"}
 gunicorn = "*"
 Flask-Caching = "*"
 Flask-SQLAlchemy = "*"
@@ -30,4 +30,4 @@ factory-boy = "*"
 Faker = "*"
 
 [requires]
-python_version = "3.7"
+python_version = "3.14"
